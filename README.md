@@ -33,7 +33,7 @@ import "vue-chat-widget";
   chatInputBorderColor="#ccc"
   sendButtonBackground="#131844"
   sendButtonHoverBackground="#1a205a"
-  userMessageBackground="#15be86"
+  userMessageBackground="#9333ea"
   userMessageTextColor="#ffffff"
   botMessageBackground="#f5f5f5"
   botMessageTextColor="#3f3f3f"

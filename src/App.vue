@@ -101,7 +101,7 @@ const props = defineProps({
   },
   userMessageBackground: {
     type: String,
-    default: "#15be86",
+    default: "#9333ea",
   },
   userMessageTextColor: {
     type: String,
@@ -416,7 +416,7 @@ onMounted(() => {
       >
     </button>
 
-    <div v-if="openChat" class="form-container">
+    <form v-if="openChat" class="form-container">
       <FormComponent
         :gaTrackingId="props.gaTrackingId"
         :socketUrl="props.socketUrl"
@@ -467,7 +467,7 @@ onMounted(() => {
         :icon_button_url="custom_style.icon_button_url"
         @close="toggleChat"
       />
-    </div>
+    </form>
   </div>
 </template>
 

@@ -70,7 +70,7 @@ onMounted(() => {
 }
 
 .sound-permission-banner button {
-  background: #4CAF50;
+  background: #2f7c32;
   color: white;
   border: none;
   padding: 8px 16px;

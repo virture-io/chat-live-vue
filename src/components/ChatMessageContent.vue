@@ -5,6 +5,8 @@
 <script setup>
 import { computed } from "vue";
 import DOMPurify from "dompurify";
+import markdownit from 'markdown-it'
+const md = markdownit()
 
 const props = defineProps({
   content: {
@@ -31,51 +33,7 @@ const formattedContent = computed(() => {
 
   const processedUrls = new Set();
 
-  html = html.replace(/\n/g, "<br>");
-
-  html = html.replace(markdownImageRegex, (match, altText, fullUrl) => {
-    if (processedUrls.has(fullUrl)) return altText || "";
-    processedUrls.add(fullUrl);
-    const alt = altText || "Imagen cargada";
-    return (
-      `<div class="image-container">` +
-      `<a href="${fullUrl}" target="_blank" rel="noopener noreferrer">` +
-      `<img src="${fullUrl}" alt="${alt}" loading="lazy" class="chat-image loading" onload="this.classList.remove('loading'); this.classList.add('loaded');" onerror="this.closest('.image-container').style.display='none';">` +
-      `</a>` +
-      `</div>`
-    );
-  });
-
-  html = html.replace(markdownLinkRegex, (match, linkText, fullUrl) => {
-    if (processedUrls.has(fullUrl)) return linkText;
-    if (processedUrls.has(match)) return match;
-
-    processedUrls.add(fullUrl);
-    processedUrls.add(match);
-    return `<a href="${fullUrl}" target="_blank" rel="noopener noreferrer">${linkText}</a>`;
-  });
-
-  html = html.replace(standaloneImageUrlRegex, (match) => {
-    if (processedUrls.has(match)) return match;
-    processedUrls.add(match);
-    const fullUrl = match;
-    const alt = "Imagen cargada";
-    return (
-      `<div class="image-container">` +
-      `<a href="${fullUrl}" target="_blank" rel="noopener noreferrer">` +
-      `<img src="${fullUrl}" alt="${alt}" loading="lazy" class="chat-image loading" onload="this.classList.remove('loading'); this.classList.add('loaded');" onerror="this.closest('.image-container').style.display='none';">` +
-      `</a>` +
-      `</div>`
-    );
-  });
-
-  html = html.replace(standaloneUrlRegex, (match) => {
-    if (processedUrls.has(match)) return match;
-    processedUrls.add(match);
-    return `<a href="${match}" target="_blank" rel="noopener noreferrer">${match}</a>`;
-  });
-
-  html = html.replace(boldRegex, "<strong>$1</strong>");
+  html = md.render(html)
 
   const cleanHtml = DOMPurify.sanitize(html, {
     USE_PROFILES: { html: true },
@@ -103,7 +61,7 @@ const formattedContent = computed(() => {
 @tailwind components;
 @tailwind utilities;
 .message-content :deep(a) {
-  color: #15be86;
+  color: #0078ff;
   text-decoration: underline;
   word-break: break-all;
 }
@@ -117,14 +75,27 @@ const formattedContent = computed(() => {
   opacity: 1;
 } */
 
+.message-content :deep(img.chat-image) {
+  max-width: 100%;
+  border-radius: 8px;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
 
 .message-content :deep(.image-container > a:hover img.chat-image) {
-  transform: scale(1.02);
-  filter: brightness(65%)
+  transform: scale(1.03);
+  filter: brightness(85%)
 }
 
 .message-content :deep(strong) {
+  font-weight: 700;
+  color: #6E1DDB;
   font-weight: bold;
+}
+
+/* Espaciado más limpio */
+.message-content :deep(p),
+.message-content :deep(br) {
+  margin-bottom: 6px;
 }
 
 .message-content :deep(img.chat-image) {
